@@ -121,14 +121,10 @@ def get_usage_events_for_billing(billing_form: BillingFilterForm) -> List[Billab
 
 
 def get_area_access_for_billing(billing_form: BillingFilterForm) -> List[BillableItem]:
-    queryset = AreaAccessRecord.objects.filter().prefetch_related(
-        "project",
-        "project__account",
-        "customer",
-        "area",
-        "staff_charge__staff_member",
-        "validated_by",
-        "waived_by",
+    queryset = (
+        AreaAccessRecord.objects.filter()
+        .select_related("staff_charge__staff_member")
+        .prefetch_related("project", "project__account", "customer", "area", "validated_by", "waived_by")
     )
     start, end = billing_form.get_start_date(), billing_form.get_end_date()
     queryset = queryset.filter(end__gte=start, end__lte=end)

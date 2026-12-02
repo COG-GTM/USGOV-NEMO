@@ -41,7 +41,7 @@ class BillingAPIQueryCountTestCase(NEMOTestCaseMixin, TestCase):
         now = timezone.now()
         for i in range(count):
             customer, operator, validator, waiver = (self.users[(4 * i + j) % len(self.users)] for j in range(4))
-            start, end = now - timedelta(hours=2), now - timedelta(hours=1)
+            start, end = now - timedelta(minutes=1), now
             checks = dict(validated=True, validated_by=validator, waived=True, waived_by=waiver, waived_on=now)
             UsageEvent.objects.create(
                 user=customer, operator=operator, tool=self.tool, project=self.project, start=start, end=end, **checks
